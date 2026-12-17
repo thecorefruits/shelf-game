@@ -167,8 +167,9 @@ LORE.story=[
  {f:'street',who:'Brian',t:"Why don't you pop down for a viewing? You scratch my back, I'll scratch yours…"},
  {f:'perplexed',t:'*Thor looks perplexed*'},
  {f:'trust',who:'Brian',t:'Trust me!'},
- {f:'perplexed',aside:1,t:'Thor, still a bit bewildered, assumed he might at least get paid at some point, and so accepted.'},
- {f:'viewing',aside:1,t:'In the months that followed, Thor would often pop down for an afternoon, perusing the '+LORE.cottage+'…'},
+ {f:'glee',aside:1,t:'A little bewildered, Thor accepted.'},
+ {f:'acting',aside:1,t:'In the months that followed, Thor would pose as a prospective buyer, and became rather good at acting the part.'},
+ {f:'viewing',aside:1,t:'Whether perusing the '+LORE.cottage+'…'},
  {f:'rainbow',aside:1,t:'…or the rainbow terraces of De Beauvoir Town.'},
  {f:'features',aside:1,t:"Brian was always on hand to point out the period features."},
  {f:'fiancee',aside:1,t:'He even brought some friends along. Occasionally a “fiancée”. It was important to suss out the local schools, the chippies and so on.'},
@@ -410,10 +411,20 @@ const SC={
  trust(t){SC.street(t,'trust')},
  viewing(t){R(0,0,FW,FH,'#9fd8ff');terraces();
   person(154,GY+14,'grin',{look:-1},BRIAN);R(164,GY-4,7,9,'#c4914f');R(165,GY-3,5,6,'#fff');
-  const gx=-30+(t*20)%(FW+60),b=Math.floor(t*6)%2;
-  person(gx-40,GY+14-b,'happy',{look:1},MATES[1]);person(gx-20,GY+14-(1-b),'ok',{look:1},MATES[0]);thor(gx,GY+14-b,'happy',{look:1})},
+  const gx=-30+(t*20)%(FW+60),b=Math.floor(t*6)%2;thor(gx,GY+14-b,'happy',{look:1})},
+ glee(t){R(0,0,FW,FH,'#9fd8ff');terraces();sign(166,'FOR SALE','#fff','#c0392b');
+  const j=Math.round(Math.abs(Math.sin(t*8))*12);person(62,GY+14-j,'grin',{look:1,up:Math.floor(t*5)%2===0},BRIAN);
+  if(j<2){R(50,GY+12,4,2,'#fff');R(70,GY+12,4,2,'#fff')}
+  for(let i=0;i<3;i++){const a=t*4+i*2.1;if(Math.sin(t*10+i)>0)glyph(STAR,62+Math.cos(a)*22,GY-30-j+Math.sin(a)*10,'#ffd23f')}
+  thor(122,GY+14,'puzzled',{look:-1})},
+ acting(t){R(0,0,FW,FH,'#9fd8ff');terraces();sign(26,'FOR SALE','#fff','#c0392b');
+  person(150,GY+14,'grin',{look:-1},BRIAN);R(160,GY-4,7,9,'#c4914f');R(161,GY-3,5,6,'#fff');
+  const ph=t%4,x=96+(ph<2?0:Math.sin((ph-2)*Math.PI)*-4);
+  thor(x,GY+14,ph<2?'knowing':'ok',{look:-1,up:ph>=2&&ph<2.6});
+  R(x+10,GY-6,6,8,'#2a1433');R(x+11,GY-5,4,6,'#fff4e6');
+  if(ph>2.6&&ph<3.6){glyph(QM,x-2,GY-34,D)}},
  rainbow(t){R(0,0,FW,FH,'#9fd8ff');R(150,10,12,12,'#ffd23f');terraces(['#f7a8b8','#ffd27f','#a8e6a1','#9fd8ff','#c9a8f0','#ffb38a']);
-  const gx=-30+(t*20)%(FW+60),b=Math.floor(t*6)%2;person(gx-20,GY+14-(1-b),'happy',{look:1},MATES[0]);thor(gx,GY+14-b,'happy',{look:1})},
+  const gx=-30+(t*20)%(FW+60),b=Math.floor(t*6)%2;thor(gx,GY+14-b,'happy',{look:1})},
  features(t){if(t>=1.6){SC.crumble(t-1.6);return}R(0,0,FW,FH,'#9fd8ff');terraces();
   const up=Math.floor(t*2)%2;person(104,GY+14,'grin',{look:-1,up},BRIAN);if(Math.sin(t*8)>0){glyph(STAR,40,40,'#fff');glyph(STAR,22,GY-22,'#fff')}
   thor(144,GY+14,'ok',{look:-1});person(166,GY+14,'ok',{look:-1},MATES[1])},
