@@ -55,8 +55,8 @@ button{font:inherit;color:inherit;cursor:pointer;border-radius:0}
 .bt p{margin:0;min-height:1.3em}
 .bt p.q{color:var(--ink);font-size:5.6cqw;margin-top:3cqw}
 .bt p:last-child:not(.hyp)::after{content:'_';animation:blink .8s steps(2) infinite}
-.hyp{display:flex;align-items:center;justify-content:center;gap:2cqw;text-align:center;white-space:nowrap;font-size:5.2cqw!important;margin-inline:-8cqw!important}
-.sp{display:inline-block;font-size:7cqw;line-height:1;animation:spin 1.1s linear infinite}
+.hyp{display:flex;align-items:center;justify-content:center;gap:12cqw;text-align:center;white-space:nowrap;font-size:5.2cqw!important;margin-inline:-8cqw!important}
+.sp{display:inline-block;font-size:11cqw;line-height:1;animation:spin 1.1s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 .tap{position:absolute;bottom:26cqw;left:50%;transform:translateX(-50%);background:none;border:0;color:var(--ghost);font-size:4.6cqw;animation:pulse 2.6s ease-in-out infinite;min-height:44px;padding:3cqw 6cqw}
 @keyframes pulse{50%{opacity:.2}}
@@ -76,6 +76,8 @@ button{font:inherit;color:inherit;cursor:pointer;border-radius:0}
 .tb p{margin:0}
 .tb b{color:var(--hot)}
 .tb.top{top:8cqw;bottom:auto}
+.tb.jolt{animation:jolt .32s}
+@keyframes jolt{20%{transform:translateX(-2cqw)}40%{transform:translateX(2cqw)}60%{transform:translateX(-1cqw)}80%{transform:translateX(1cqw)}}
 .tb .more{position:absolute;right:3cqw;bottom:1.5cqw;color:var(--hot);animation:blink .7s steps(2) infinite}
 .tb .big{margin-top:3cqw;display:block}
 </style>
@@ -138,7 +140,7 @@ const CFG={
  shirt:'#e8572a', jeans:'#33508a', hair:'#3a2418', skin:'#f1c19a',
  prompt:'I want someone who will reach the top shelf with me',
  match:{name:'Flora',hair:'#5a3418',eye:'#4a2a12',skin:'#f3c6a5',top:'#8e6cc9',skirt:'#4a3570',cheer:'My heroes!'},
- boot:{lines:['somewhere in south east london…','a shelf.','a wish.'],
+ boot:{lines:['somewhere in south east london…','a shelf.'],
   final:'',
   tips:['locating shelf…','counting thors…','waking the thors…','do not open the box','consulting the hippocampus…']},
  intro:{flora:{t:'*Flora looks wistfully at the top shelf*'},
@@ -158,21 +160,22 @@ const LORE={
 LORE.story=[
  {f:'boy',t:'Once upon a time there was a boy called Thor. Just a nice boy, trying to make his way in the world.'},
  {f:'pints',t:'Thor grafted all day and all night…'},
- {f:'dream',t:'…but he never had the coins for the Hungarian jazz-funk LPs he so desperately desired.'},
+ {f:'dream',t:'…but he never had enough coins for the Hungarian jazz-funk LPs he so desperately desired.'},
  {f:'street',t:"Then one day, an odd fellow told Thor about a little scheme he'd been cooking up."},
  {f:'street',who:'Brian',t:"You know me and houses, thick as thieves. But it's rough out there. Buyer's market and all that!"},
  {f:'street',aside:1,t:'Thor knew full well that Brian was a terrible estate agent.'},
- {f:'street',who:'Thor',t:'I feel you, bud. Here for ya.'},
- {f:'street',who:'Brian',t:"Here's the thing. Keep the viewers coming and you keep the owners sweet."},
- {f:'street',who:'Brian',t:"Why don't you pop down for a viewing? You scratch my back, I'll scratch yours…"},
+ {f:'street',who:'Thor',cut:1,t:"I feel you, bud. Would help but I've got to–"},
+ {f:'street',who:'Brian',t:"–but here's the thing. Keep the viewers coming and you keep the owners sweet."},
+ {f:'street',who:'Brian',t:"If you pose as a buyer, maybe I can hang on to one of these clients long enough to make a sale…"},
+ {f:'street',who:'Brian',t:"…if you're up to the task. You scratch my back, I'll scratch yours…"},
  {f:'perplexed',t:'*Thor looks perplexed*'},
  {f:'trust',who:'Brian',t:'Trust me!'},
  {f:'glee',aside:1,t:'A little bewildered, Thor accepted.'},
- {f:'acting',aside:1,t:'In the months that followed, Thor would pose as a prospective buyer, and became rather good at acting the part.'},
- {f:'viewing',aside:1,t:'Whether perusing the '+LORE.cottage+'…'},
- {f:'rainbow',aside:1,t:'…or the rainbow terraces of De Beauvoir Town.'},
- {f:'features',aside:1,t:"Brian was always on hand to point out the period features."},
- {f:'fiancee',aside:1,t:'He even brought some friends along. Occasionally a “fiancée”. It was important to suss out the local schools, the chippies and so on.'},
+ {f:'acting',aside:1,t:'In the months that followed, Thor became rather good at acting the part.'},
+ {f:'barnaby',aside:1,t:'He was known to some as Barnaby, newlywed florist with triplets on the way.'},
+ {f:'schools',aside:1,t:'It was very important they suss out the local schools, dog parks etc.'},
+ {f:'tschudi',aside:1,t:'And to others, Mr Tschudi-Madsen, Swedish inventor responsible for a line of ramekin-based puddings.'},
+ {f:'friends',aside:1,t:'He even brought some friends.'},
  {f:'end',t:'They had a grand old time, and Thor bought heaps of Hungarian jazz-funk. The end.'}
 ];
 /* ====================================================== */
@@ -184,6 +187,10 @@ const HERO={skin:CFG.skin,hair:CFG.hair,eye:D,shirt:CFG.shirt,legs:CFG.jeans};
 const MATCH={skin:CFG.match.skin,hair:CFG.match.hair,eye:CFG.match.eye,shirt:CFG.match.top,legs:CFG.match.skirt,long:true,dress:true};
 const BRIAN={skin:'#e8b48a',hair:'#d8b04a',eye:D,shirt:'#7d8aa0',legs:'#4a5366',tie:'#c0392b',quiff:true};
 const MATES=[{skin:'#c98d63',hair:'#1a1a1a',eye:D,shirt:'#3fb6a8',legs:'#2b2b2b'},{skin:'#f1c19a',hair:'#b5562f',eye:D,shirt:'#ffd23f',legs:'#33508a'}];
+const DISG={...HERO,shirt:'#5f7f3a',legs:'#4a4a4a',groucho:true,hat:'#7a5a3a',zip:true};
+const WIFE={skin:'#f3c6a5',hair:'#b5562f',eye:D,shirt:'#3fb6a8',legs:'#2a8a80',long:true,dress:true,bump:true};
+const TSCHUDI={...HERO,hair:'#f2d16b',long:true,belly:true,swede:true};
+const BLONDES=[{skin:'#c98d63',shirt:'#3fb6a8'},{skin:'#8d5a3b',shirt:'#8e6cc9'},{skin:'#f3c6a5',shirt:'#ffd23f'},{skin:'#e8b48a',shirt:'#5fb86a'}].map(o=>({...TSCHUDI,...o,legs:'#33508a'}));
 const FIANCEE={skin:'#f3c6a5',hair:'#e0b04a',eye:D,shirt:'#5fb86a',legs:'#2f6b2a',long:true,dress:true};
 let S=null,last=0,bubT=0,boxNext=null,ac=null;
 const pick=a=>a[Math.floor(Math.random()*a.length)];
@@ -219,6 +226,7 @@ function head(x,y,s,e,look,P){
  else if(e==='dead'){for(const o of[3,9]){r(o,5,1,1,D);r(o+2,5,1,1,D);r(o+1,6,1,1,D);r(o,7,1,1,D);r(o+2,7,1,1,D)}r(4,11,2,1,D);r(6,10,2,1,D);r(8,11,2,1,D);r(7,12,2,2,'#e76f7e')}
  else if(e==='happy'){for(const o of[3,9]){r(o,7,1,1,D);r(o+1,6,1,1,D);r(o+2,7,1,1,D)}r(5,9,4,3,D);r(6,11,2,1,'#e76f7e');r(1,9,2,1,'#f39b8e');r(11,9,2,1,'#f39b8e')}
  else if(e==='eat'){r(3,6,2,2,E);r(9,6,2,2,E);r(4,10,6,2,D);r(5,10,3,1,'#ffd23f');r(1,9,2,2,'#f39b8e');r(11,9,2,2,'#f39b8e')}
+ else if(e==='neutral'){r(3+L,6,2,2,E);r(9+L,6,2,2,E);r(5,10,4,1,D)}
  else if(e==='blink'){r(3,7,2,1,D);r(9,7,2,1,D);r(5,10,4,1,D)}
  else if(e==='read'){r(3,8,2,1,E);r(9,8,2,1,E);r(5,11,4,1,D)}
  else if(e==='knowing'){r(3,6,2,2,E);r(9,6,2,2,E);r(2,5,3,1,D);r(9,4,3,1,D);r(6,10,4,1,D);r(10,9,1,1,D)}
@@ -226,6 +234,8 @@ function head(x,y,s,e,look,P){
  else if(e==='grimace'){r(3,7,2,1,D);r(9,7,2,1,D);r(2,5,3,1,D);r(9,5,3,1,D);r(3,9,8,3,D);r(4,10,6,1,'#fff');r(13,4,1,2,'#7fd3ff')}
  else if(e==='worry'){r(3+L,6,2,2,E);r(9+L,6,2,2,E);r(2,4,3,1,D);r(9,4,3,1,D);r(4,11,2,1,D);r(6,10,2,1,D);r(8,11,2,1,D);r(13,5,1,2,'#7fd3ff')}
  else{r(3+L,6,2,2,E);r(9+L,6,2,2,E);r(5,10,4,1,D);r(4,9,1,1,D);r(9,9,1,1,D)}
+ if(P.groucho){r(2,5,4,4,D);r(8,5,4,4,D);r(3,6,2,2,'#fff');r(9,6,2,2,'#fff');r(4+Math.max(0,L),7,1,1,D);r(10+Math.max(0,L),7,1,1,D);r(6,6,2,1,D);r(6,7,3,4,'#f2a08a');r(6,7,1,1,'#fff6');r(3,11,8,2,D)}
+ if(P.hat){r(-1,-3,16,5,P.hat);r(-1,1,16,1,'#0003');r(4,-3,6,1,'#ffffff30')}
 }
 function person(x,y,e,o,P){
  o=o||{};x=Math.round(x);y=Math.round(y);
@@ -234,8 +244,15 @@ function person(x,y,e,o,P){
  if(P.dress){R(x-6,y-8,4,5,P.skin);R(x+2,y-8,4,5,P.skin);R(x-10,y-15,20,7,P.legs);R(x-9,y-23,18,8,P.shirt)}
  else{R(x-7,y-12,6,9,P.legs);R(x+1,y-12,6,9,P.legs);R(x-9,y-23,18,11,P.shirt);R(x-9,y-14,18,2,'#0003')}
  if(P.tie){R(x-3,y-23,6,2,'#fff');R(x-1,y-21,2,8,P.tie)}
+ if(P.belly){R(x-13,y-21,26,9,P.shirt);R(x-12,y-21,24,1,'#ffffff40');R(x-1,y-17,2,2,'#0003')}
+ if(P.bump){R(x-11,y-21,22,2,P.shirt);R(x-14,y-19,28,7,P.shirt);R(x-11,y-12,22,2,P.shirt);R(x-12,y-19,8,1,'#ffffff50')}
+ if(P.zip){R(x-8,y-25,16,3,P.shirt);R(x,y-23,1,11,'#d8d8d8');R(x-9,y-16,4,3,'#0002');R(x+5,y-16,4,3,'#0002')}
  if(o.up){R(x-12,y-34,3,11,P.skin);R(x+9,y-34,3,11,P.skin);R(x-12,y-26,3,3,P.shirt);R(x+9,y-26,3,3,P.shirt)}
  else{R(x-12,y-23,3,4,P.shirt);R(x+9,y-23,3,4,P.shirt);R(x-12,y-19,3,7,P.skin);R(x+9,y-19,3,7,P.skin)}
+ if(o.bouquet){R(x+10,y-22,2,9,'#2f6b2a');R(x+7,y-28,4,4,'#ff4f6d');R(x+11,y-29,4,4,'#ffd23f');R(x+13,y-25,4,4,'#c9a8f0');R(x+9,y-25,3,3,'#fff')}
+ if(o.tray){R(x+5,y-20,16,2,'#9aa0ad');for(let i=0;i<3;i++){R(x+6+i*5,y-24,4,4,'#fff');R(x+6+i*5,y-25,4,1,'#e0a800')}}
+ if(P.swede){R(x-7,y-21,4,3,'#006aa7');R(x-6,y-21,1,3,'#fecc00');R(x-7,y-20,4,1,'#fecc00')}
+ if(o.ramekin){R(x+9,y-23,10,6,'#fff');R(x+9,y-24,10,2,'#e0a800');R(x+10,y-24,3,1,'#8a5a1a');R(x+9,y-18,10,1,'#ccc')}
  if(o.book){R(x-10,y-22,20,9,'#8a2f3a');R(x-9,y-21,8,7,'#fff4e6');R(x+1,y-21,8,7,'#fff4e6');R(x,y-22,1,9,'#5a1a22')}
  head(x-7,y-37,1,e,o.look,P);
  c.restore();
@@ -301,7 +318,9 @@ function cut(fn){if(S.cutDir)return;S.cutFn=fn;S.cutDir=1}
 const hideBox=()=>$('tb').classList.add('hide');
 function showBox(t,next,end){$('tb').classList.toggle('top',S.scene==='intro');$('tbt').textContent=t;$('tb').classList.remove('hide');$('tbb').classList.toggle('hide',!end);$('tbm').classList.toggle('hide',!!end);boxNext=next}
 const fmt=l=>l.who?`${l.who}: "${l.t}"`:l.t;
-function runLines(L,done,onEach){let i=0;const go=()=>{if(i>=L.length){hideBox();if(done)done();return}const l=L[i++];if(onEach)onEach(l);showBox(fmt(l),go);snd(660,.03,'square',.02)};go()}
+function runLines(L,done,onEach){let i=0;const go=()=>{if(i>=L.length){hideBox();if(done)done();return}const l=L[i++];if(onEach)onEach(l);
+ if(l.cut){showBox('',null);$('tbm').classList.add('hide');const full=fmt(l),el=$('tbt');let k=0;const tick=()=>{if(k<full.length-1){el.textContent=full.slice(0,++k);if(k%2)snd(900,.02,'square',.015);setTimeout(tick,32)}else{el.textContent=full;const tb=$('tb');tb.classList.add('jolt');snd(160,.12,'square',.05,-60);setTimeout(()=>{tb.classList.remove('jolt');go()},420)}};tick();return}
+ showBox(fmt(l),go);snd(660,.03,'square',.02)};go()}
 
 /* ---------- story beats ---------- */
 function intro(){runLines([CFG.intro.flora],()=>{S.drop={y:feetY(0)-170,vy:40,ty:feetY(0)};snd(500,.12,'square',.035,400)})}
@@ -412,17 +431,31 @@ const SC={
  viewing(t){R(0,0,FW,FH,'#9fd8ff');terraces();
   person(154,GY+14,'grin',{look:-1},BRIAN);R(164,GY-4,7,9,'#c4914f');R(165,GY-3,5,6,'#fff');
   const gx=-30+(t*20)%(FW+60),b=Math.floor(t*6)%2;thor(gx,GY+14-b,'happy',{look:1})},
+ barnaby(t){R(0,0,FW,FH,'#9fd8ff');terraces();
+  const gx=20+(t*14)%100,b=Math.floor(t*5)%2;person(gx,GY+14-b,'happy',{look:1},WIFE);thor(gx+22,GY+14-(1-b),'happy',{look:-1,bouquet:true});
+  for(let i=0;i<2;i++)heart(gx+6+i*9,GY-28-((t*14+i*10)%22),'#ff4f6d')},
+ schools(t){R(0,0,FW,FH,'#9fd8ff');terraces();sign(30,'SCHOOL','#3fb6a8','#fff');sign(160,'DOG PARK','#5fb86a','#fff');
+  person(84,GY+14,'happy',{look:-1},WIFE);thor(106,GY+14,'knowing',{look:-1,bouquet:true});
+  const dx=110+Math.sin(t*1.6)*40,dir=Math.cos(t*1.6)>0?1:-1,w=Math.floor(t*10)%2,dy=GY+14-(Math.floor(t*8)%2);
+  R(dx-6,dy-7,12,5,'#a0703a');R(dx+(dir>0?5:-10),dy-11,5,5,'#a0703a');R(dx+(dir>0?8:-10),dy-9,2,1,D);R(dx+(dir>0?5:-6),dy-12,2,3,'#6b4a1f');R(dx-5,dy-2,2,2,'#6b4a1f');R(dx+3,dy-2,2,2,'#6b4a1f');R(dx+(dir>0?-8:6),dy-9+w,2,2,'#a0703a')},
+ tschudi(t){R(0,0,FW,FH,'#9fd8ff');terraces();sign(28,'FOR SALE','#fff','#c0392b');
+  person(160,GY+14,'grin',{look:-1},BRIAN);R(170,GY-4,7,9,'#c4914f');R(171,GY-3,5,6,'#fff');
+  const ph=t%5,look=ph<2?-1:ph<3.5?0:1;person(96,GY+14,'neutral',{look,tray:true},TSCHUDI);
+  if(ph>2&&ph<2.8)glyph(STAR,104,GY-48,'#fff')},
+ friends(t){R(0,0,FW,FH,'#9fd8ff');terraces();sign(170,'FOR SALE','#fff','#c0392b');
+  const crew=[TSCHUDI,...BLONDES],n0=Math.min(crew.length,Math.floor(t*2.5)+1);
+  for(let i=0;i<n0;i++){const x=FW-30-i*26,b=i===n0-1&&t*2.5<crew.length?Math.floor(t*6)%2:0;person(x,GY+14-b,'neutral',{look:Math.sin(t*.8+i)>.6?1:-1,tray:i===0},crew[i])}
+  person(18,GY+14,'worry',{look:1},BRIAN)},
  glee(t){R(0,0,FW,FH,'#9fd8ff');terraces();sign(166,'FOR SALE','#fff','#c0392b');
   const j=Math.round(Math.abs(Math.sin(t*8))*12);person(62,GY+14-j,'grin',{look:1,up:Math.floor(t*5)%2===0},BRIAN);
   if(j<2){R(50,GY+12,4,2,'#fff');R(70,GY+12,4,2,'#fff')}
   for(let i=0;i<3;i++){const a=t*4+i*2.1;if(Math.sin(t*10+i)>0)glyph(STAR,62+Math.cos(a)*22,GY-30-j+Math.sin(a)*10,'#ffd23f')}
   thor(122,GY+14,'puzzled',{look:-1})},
  acting(t){R(0,0,FW,FH,'#9fd8ff');terraces();sign(26,'FOR SALE','#fff','#c0392b');
-  person(150,GY+14,'grin',{look:-1},BRIAN);R(160,GY-4,7,9,'#c4914f');R(161,GY-3,5,6,'#fff');
-  const ph=t%4,x=96+(ph<2?0:Math.sin((ph-2)*Math.PI)*-4);
-  thor(x,GY+14,ph<2?'knowing':'ok',{look:-1,up:ph>=2&&ph<2.6});
-  R(x+10,GY-6,6,8,'#2a1433');R(x+11,GY-5,4,6,'#fff4e6');
-  if(ph>2.6&&ph<3.6){glyph(QM,x-2,GY-34,D)}},
+  person(160,GY+14,'grin',{look:-1},BRIAN);R(170,GY-4,7,9,'#c4914f');R(171,GY-3,5,6,'#fff');
+  const ph=t%5,x=ph<2.5?50+ph*20:100,look=ph>3.2&&ph<4.2?1:-1;
+  person(x,GY+14-(ph<2.5?Math.floor(t*6)%2:0),'ok',{look},DISG);
+  if(ph>2.5&&ph<3.2)glyph(STAR,x+10,GY-30,'#fff')},
  rainbow(t){R(0,0,FW,FH,'#9fd8ff');R(150,10,12,12,'#ffd23f');terraces(['#f7a8b8','#ffd27f','#a8e6a1','#9fd8ff','#c9a8f0','#ffb38a']);
   const gx=-30+(t*20)%(FW+60),b=Math.floor(t*6)%2;thor(gx,GY+14-b,'happy',{look:1})},
  features(t){if(t>=1.6){SC.crumble(t-1.6);return}R(0,0,FW,FH,'#9fd8ff');terraces();
@@ -569,7 +602,7 @@ function noise(){if(revealed&&$('boot').classList.contains('hide'))return;const 
 async function type(el,text,cps){for(const ch of text){if(skipped){el.textContent=text;return}el.textContent+=ch;if(ch!==' ')snd(1300+Math.random()*300,.015,'square',.01);await sleep(1000/(cps||20))}}
 async function boot(){if(booting)return;booting=true;$('tap').classList.add('hide');startDrone();const bt=$('bt');
  for(const l of CFG.boot.lines){if(skipped)break;const p=document.createElement('p');bt.append(p);await type(p,l);await sleep(750)}
- if(!skipped){const p=document.createElement('p');p.className='q hyp';const a=document.createElement('span'),m=document.createElement('span'),z=document.createElement('span');a.className=z.className='sp';a.textContent=z.textContent='🌀';p.append(a,m,z);bt.append(p);await type(m,CFG.boot.final,12);await sleep(1800)}
+ if(!skipped){const p=document.createElement('p');p.className='q hyp';const a=document.createElement('span'),m=document.createElement('span'),z=document.createElement('span');a.className=z.className='sp';a.textContent=z.textContent='🌀';p.append(a,z);bt.append(p);snd(220,1.2,'sine',.04,-60);await sleep(2600)}
  if(!skipped){$('load').classList.remove('hide');const steps=[7,19,21,38,40,57,74,76,91,99,99,99,100];for(let i=0;i<steps.length;i++){if(skipped)break;$('lb').style.width=steps[i]+'%';$('tip').textContent=CFG.boot.tips[Math.min(CFG.boot.tips.length-1,Math.floor(i/2.6))];if(i%3===2)snd(70,.25,'sine',.05);await sleep(steps[i]===99?1000:220+Math.random()*480)}}
  reveal()}
 function reveal(noIntro){if(revealed)return;revealed=true;stopDrone();snd(55,1.4,'sine',.09,-20);snd(110,1.2,'triangle',.04,-40);
